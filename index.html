@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariposas en Crecimiento - Taller de Pubertad Femenina</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Playfair Display & Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Estilos para transiciones suaves */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Tarjeta giratoria para mitos y verdades */
+    .flip-card {
+      background-color: transparent;
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-tr from-[#fff5f5] via-[#faf5ff] to-[#f0f9ff] min-h-screen text-slate-800 flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white/80 backdrop-blur-md border-b border-pink-100 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-br from-pink-400 to-purple-500 text-white p-2.5 rounded-2xl shadow-md shadow-pink-200">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-700 bg-clip-text text-transparent font-serif">Mariposas en Crecimiento</h1>
+          <p class="text-xs text-slate-500 font-medium">Taller Interactivo sobre la Pubertad Femenina</p>
+        </div>
+      </div>
+      
+      <!-- Navegación -->
+      <nav class="flex flex-wrap justify-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button onclick="switchTab('inicio')" id="btn-inicio" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-pink-600 shadow-sm">
+          Inicio
+        </button>
+        <button onclick="switchTab('cuerpo')" id="btn-cuerpo" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-pink-600">
+          Mi Cuerpo Cambia
+        </button>
+        <button onclick="switchTab('ciclo')" id="btn-ciclo" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-pink-600">
+          El Ciclo Menstrual
+        </button>
+        <button onclick="switchTab('mitos')" id="btn-mitos" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-pink-600">
+          Mitos vs Verdades
+        </button>
+        <button onclick="switchTab('consultas')" id="btn-consultas" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-pink-600 flex items-center gap-1.5">
+          <span>Buzón de Dudas</span>
+          <span class="flex h-2 w-2 relative">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+    
+    <!-- TAB 1: INICIO / BIENVENIDA -->
+    <section id="tab-inicio" class="tab-content active space-y-8">
+      <div class="bg-gradient-to-r from-pink-100 via-purple-50 to-blue-50 rounded-3xl p-6 sm:p-12 border border-pink-100/50 relative overflow-hidden shadow-sm">
+        <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-pink-200/40 rounded-full blur-2xl"></div>
+        <div class="absolute -left-10 -top-10 w-44 h-44 bg-purple-200/40 rounded-full blur-2xl"></div>
+        
+        <div class="max-w-2xl relative z-10">
+          <span class="bg-pink-100 text-pink-700 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">¡Bienvenida a tu viaje!</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-slate-900 font-serif mt-4 mb-6 leading-tight">
+            Descubre, comprende y celebra la <span class="text-pink-600">magia del cambio</span>
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+            La pubertad es una etapa de transformación maravillosa. Tu cuerpo y tu mente se preparan para dar paso a una nueva etapa llena de fuerza, madurez y descubrimientos. Aquí aprenderás que todo lo que sientes y experimentas es completamente normal y hermoso.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button onclick="switchTab('cuerpo')" class="bg-pink-600 hover:bg-pink-700 text-white font-semibold px-6 py-3 rounded-xl transition duration-300 shadow-md shadow-pink-200 flex items-center gap-2">
+              <span>Empezar a explorar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+            <button onclick="switchTab('consultas')" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold px-6 py-3 rounded-xl transition duration-300 flex items-center gap-2">
+              <span>Hacer una pregunta privada</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas Informativas de Bienvenida -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-4">
+          <div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center text-pink-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800">Tus emociones importan</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">¿Un día feliz y al siguiente con ganas de llorar? Es el "cóctel de hormonas" en acción. Aprende a abrazar tu sensibilidad y entender tu estado de ánimo.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-4">
+          <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800">Un camino compartido</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">No estás sola en esto. Todas las mujeres del mundo han pasado, pasan o pasarán por este proceso. Compartir tus dudas con amigas o adultas de confianza ayuda muchísimo.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col gap-4">
+          <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800">Conocimiento es poder</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Entender la ciencia detrás de tu ciclo menstrual, tu tipo de piel o tu crecimiento te dará la seguridad necesaria para vivir este proceso libre de temores.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MI CUERPO CAMBIA (Explorador del Cuerpo) -->
+    <section id="tab-cuerpo" class="tab-content space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl font-bold font-serif text-slate-900">El Mapa de mis Transformaciones</h2>
+        <p class="text-slate-600 mt-2">Durante la pubertad, tu cerebro envía señales hormonales que despiertan cambios físicos asombrosos. Explora cada uno de ellos a continuación.</p>
+      </div>
+
+      <!-- Tarjetas de Cambios -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cambio 1 -->
+        <div class="bg-white rounded-2xl border border-pink-100 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 left-0 w-2 h-full bg-pink-400"></div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg font-bold text-slate-800">1. Botón Mamario (El pecho)</h3>
+            <span class="text-xs bg-pink-100 text-pink-700 font-bold px-2 py-1 rounded">Fase Inicial</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Suele ser la primera señal de cambio física. Empieza con un pequeño bultito blando debajo del pezón que puede estar sensible o causar ligeras molestias. ¡Es normal si un pecho crece antes que el otro!
+          </p>
+          <div class="bg-pink-50/50 rounded-xl p-3.5 mt-4 text-xs text-pink-800 flex items-center gap-2">
+            <strong>Consejo:</strong> Es un buen momento para empezar a usar tops deportivos suaves y cómodos si te sientes más segura.
+          </div>
+        </div>
+
+        <!-- Cambio 2 -->
+        <div class="bg-white rounded-2xl border border-purple-100 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 left-0 w-2 h-full bg-purple-400"></div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg font-bold text-slate-800">2. Estirón de Crecimiento</h3>
+            <span class="text-xs bg-purple-100 text-purple-700 font-bold px-2 py-1 rounded">Fase Rápida</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            ¡De repente te darás cuenta de que la ropa te queda pequeña! Tu cuerpo crece rápidamente en estatura. Tus caderas se ensancharán ligeramente, acumulando grasa saludable para tu desarrollo futuro.
+          </p>
+          <div class="bg-purple-50/50 rounded-xl p-3.5 mt-4 text-xs text-purple-800 flex items-center gap-2">
+            <strong>Dato curioso:</strong> Los huesos crecen más rápido que los músculos, lo que puede causar pequeñas molestias o "agujetas" de crecimiento.
+          </div>
+        </div>
+
+        <!-- Cambio 3 -->
+        <div class="bg-white rounded-2xl border border-blue-100 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 left-0 w-2 h-full bg-blue-400"></div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg font-bold text-slate-800">3. Vello Corporal y Olor</h3>
+            <span class="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded">Higiene y Cuidado</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Comienza a aparecer vello más grueso en el pubis y en las axilas. Las glándulas sudoríparas se vuelven más activas, lo que produce un olor corporal más fuerte e intenso al transpirar.
+          </p>
+          <div class="bg-blue-50/50 rounded-xl p-3.5 mt-4 text-xs text-blue-800 flex items-center gap-2">
+            <strong>Hábito clave:</strong> Una ducha diaria y el uso de desodorante suave te mantendrán fresca y cómoda todo el día.
+          </div>
+        </div>
+
+        <!-- Cambio 4 -->
+        <div class="bg-white rounded-2xl border border-emerald-100 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 left-0 w-2 h-full bg-emerald-400"></div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg font-bold text-slate-800">4. Cambios en la Piel</h3>
+            <span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2 py-1 rounded">Hormonal</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Tu rostro puede volverse más graso y comenzarás a notar la aparición de granitos (acné). Se debe al aumento de sebo producido por tus hormonas. ¡No te rasques ni aprietes los granitos para evitar marcas!
+          </p>
+          <div class="bg-emerald-50/50 rounded-xl p-3.5 mt-4 text-xs text-emerald-800 flex items-center gap-2">
+            <strong>Tip de SkinCare:</strong> Lávate la cara por la mañana y por la noche con agua templada y un jabón neutro suave.
+          </div>
+        </div>
+
+        <!-- Cambio 5 -->
+        <div class="bg-white rounded-2xl border border-rose-100 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 left-0 w-2 h-full bg-rose-400"></div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg font-bold text-slate-800">5. Flujo Vaginal</h3>
+            <span class="text-xs bg-rose-100 text-rose-700 font-bold px-2 py-1 rounded">Pre-Menstruación</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Meses antes de tu primera regla, notarás una mancha blanquecina o transparente en tus braguitas. Es el flujo vaginal. Su función es limpiar y proteger de bacterias tu zona íntima de manera natural.
+          </p>
+          <div class="bg-rose-50/50 rounded-xl p-3.5 mt-4 text-xs text-rose-800 flex items-center gap-2">
+            <strong>Atención:</strong> Debe ser inodoro y no causar picor. Si pica o huele fuerte, coméntaselo a tu mamá o médica de confianza.
+          </div>
+        </div>
+
+        <!-- Cambio 6 -->
+        <div class="bg-white rounded-2xl border border-amber-100 p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 left-0 w-2 h-full bg-amber-400"></div>
+          <div class="flex items-start justify-between">
+            <h3 class="text-lg font-bold text-slate-800">6. Cambios de Ánimo</h3>
+            <span class="text-xs bg-amber-100 text-amber-700 font-bold px-2 py-1 rounded">Salud Mental</span>
+          </div>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Sentirse irritable, triste o extremadamente feliz en un mismo día es normal. Tus hormonas también influyen en el cerebro emocional. Es una etapa de mayor sensibilidad y descubrimiento de tu identidad.
+          </p>
+          <div class="bg-amber-50/50 rounded-xl p-3.5 mt-4 text-xs text-amber-800 flex items-center gap-2">
+            <strong>Recurso:</strong> Escribir un diario de emociones o hacer deporte te ayudará a canalizar estas sensaciones intensas.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EL CICLO MENSTRUAL -->
+    <section id="tab-ciclo" class="tab-content space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl font-bold font-serif text-slate-900">Tu Ritmo Interno</h2>
+        <p class="text-slate-600 mt-2">El ciclo menstrual es como un reloj biológico que prepara a tu cuerpo para la fertilidad. Dura habitualmente entre 21 y 35 días. ¡Explora las 4 fases interactuando con los botones!</p>
+      </div>
+
+      <!-- Simulador de Fases del Ciclo Menstrual -->
+      <div class="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-sm max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+          
+          <!-- Botones de Fases (Selector) -->
+          <div class="space-y-3 md:col-span-1">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Selecciona una Fase</h4>
+            
+            <button onclick="selectPhase(1)" id="phase-btn-1" class="phase-btn w-full text-left p-4 rounded-2xl border-2 border-pink-500 bg-pink-50 text-pink-900 font-semibold flex items-center gap-3 transition-all duration-200">
+              <span class="w-8 h-8 rounded-full bg-pink-500 text-white flex items-center justify-center text-sm font-bold">1</span>
+              <div>
+                <span class="block text-sm">Menstruación (La regla)</span>
+                <span class="text-xs font-normal text-pink-700">Días 1 al 5</span>
+              </div>
+            </button>
+
+            <button onclick="selectPhase(2)" id="phase-btn-2" class="phase-btn w-full text-left p-4 rounded-2xl border-2 border-transparent hover:bg-slate-50 text-slate-700 font-semibold flex items-center gap-3 transition-all duration-200">
+              <span class="w-8 h-8 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center text-sm font-bold">2</span>
+              <div>
+                <span class="block text-sm">Fase Folicular</span>
+                <span class="text-xs font-normal text-slate-500">Días 6 al 13</span>
+              </div>
+            </button>
+
+            <button onclick="selectPhase(3)" id="phase-btn-3" class="phase-btn w-full text-left p-4 rounded-2xl border-2 border-transparent hover:bg-slate-50 text-slate-700 font-semibold flex items-center gap-3 transition-all duration-200">
+              <span class="w-8 h-8 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center text-sm font-bold">3</span>
+              <div>
+                <span class="block text-sm">La Ovulación</span>
+                <span class="text-xs font-normal text-slate-500">Día 14 (Aprox)</span>
+              </div>
+            </button>
+
+            <button onclick="selectPhase(4)" id="phase-btn-4" class="phase-btn w-full text-left p-4 rounded-2xl border-2 border-transparent hover:bg-slate-50 text-slate-700 font-semibold flex items-center gap-3 transition-all duration-200">
+              <span class="w-8 h-8 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center text-sm font-bold">4</span>
+              <div>
+                <span class="block text-sm">Fase Lútea</span>
+                <span class="text-xs font-normal text-slate-500">Días 15 al 28</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Panel de Visualización Interactiva -->
+          <div class="md:col-span-2 space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+            <!-- Título e Ilustración Emoji de la fase activa -->
+            <div class="flex items-center gap-4">
+              <div id="phase-emoji" class="text-5xl p-3 bg-white rounded-2xl shadow-sm border border-slate-100">🩸</div>
+              <div>
+                <h3 id="phase-title" class="text-xl font-bold text-slate-950 font-serif">Fase 1: La Menstruación (La regla)</h3>
+                <span id="phase-duration" class="inline-block mt-1 text-xs px-2.5 py-1 bg-pink-100 text-pink-800 rounded-full font-semibold">Duración típica: 3 a 7 días</span>
+              </div>
+            </div>
+
+            <hr class="border-slate-200">
+
+            <!-- Qué pasa dentro del cuerpo -->
+            <div class="space-y-2">
+              <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">¿Qué pasa dentro de tu cuerpo?</h5>
+              <p id="phase-internal" class="text-slate-700 text-sm leading-relaxed">
+                Si el óvulo liberado el mes pasado no fue fecundado, el recubrimiento mullido del útero (llamado endometrio) ya no es necesario. Tu cuerpo lo expulsa lentamente en forma de flujo de sangre a través de la vagina.
+              </p>
+            </div>
+
+            <!-- Síntomas comunes -->
+            <div class="space-y-2">
+              <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">¿Cómo te puedes sentir?</h5>
+              <p id="phase-sensations" class="text-slate-700 text-sm leading-relaxed">
+                Puedes sentir dolor de tripa o riñones (cólicos), cansancio, pesadez o sensibilidad en los pechos. El descanso y el calor suave en la zona del abdomen te ayudarán a relajarte.
+              </p>
+            </div>
+
+            <!-- Consejos de autocuidado -->
+            <div class="bg-pink-100/50 p-4 rounded-xl border border-pink-100 text-pink-900 text-xs leading-relaxed flex items-start gap-3">
+              <div class="text-base">🌸</div>
+              <div>
+                <strong>Kit de autocuidado aconsejado:</strong>
+                <span id="phase-tips" class="block mt-1 text-pink-800">Usa compresas de algodón, copas menstruales o braguitas absorbentes. Mantén la higiene corporal, mantente hidratada y haz paseos suaves si te apetece.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MITOS VS VERDADES -->
+    <section id="tab-mitos" class="tab-content space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl font-bold font-serif text-slate-900">Mitos vs Verdades</h2>
+        <p class="text-slate-600 mt-2">Hay muchas historias falsas circulando sobre el cuerpo femenino. ¡Haz clic sobre cada tarjeta para revelar la realidad científica y derribar el tabú!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        
+        <!-- Mito 1 -->
+        <div onclick="flipCard(this)" class="flip-card h-64 cursor-pointer">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front bg-white border border-slate-100 p-6 flex flex-col justify-between items-center shadow-sm">
+              <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">MITO O VERDAD</span>
+              <p class="text-center font-bold text-lg text-slate-800 my-auto">"Hacer ejercicio o bañarse durante la menstruación es malo para la salud."</p>
+              <span class="text-xs text-slate-400 font-semibold flex items-center gap-1">
+                <span>Haz clic para voltear</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 19H19"/></svg>
+              </span>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-red-50 border border-red-200 p-6 flex flex-col justify-between items-center text-slate-800">
+              <span class="text-xs font-bold px-2.5 py-1 bg-red-100 text-red-800 rounded-full">¡FALSO!</span>
+              <p class="text-center text-sm leading-relaxed my-auto">
+                <strong>¡Es totalmente mentira!</strong> Bañarse con agua templada alivia los cólicos y mantener una buena higiene es clave. Además, el deporte libera endorfinas que funcionan como analgésicos naturales y mejoran tu ánimo.
+              </p>
+              <span class="text-xs text-red-600 font-bold">Haz clic para regresar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mito 2 -->
+        <div onclick="flipCard(this)" class="flip-card h-64 cursor-pointer">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front bg-white border border-slate-100 p-6 flex flex-col justify-between items-center shadow-sm">
+              <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">MITO O VERDAD</span>
+              <p class="text-center font-bold text-lg text-slate-800 my-auto">"Todo el mundo puede notar que estoy con la regla a simple vista."</p>
+              <span class="text-xs text-slate-400 font-semibold flex items-center gap-1">
+                <span>Haz clic para voltear</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 19H19"/></svg>
+              </span>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-emerald-50 border border-emerald-200 p-6 flex flex-col justify-between items-center text-slate-800">
+              <span class="text-xs font-bold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full">¡VERDAD! (O sea, nadie lo nota)</span>
+              <p class="text-center text-sm leading-relaxed my-auto">
+                <strong>Es imposible de percibir.</strong> Ni tu mirada cambia, ni hay olores perceptibles, ni cambia tu forma de caminar. Menstruar es un proceso natural que ocurre de forma privada e íntima, a menos que decidas compartirlo.
+              </p>
+              <span class="text-xs text-emerald-600 font-bold">Haz clic para regresar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mito 3 -->
+        <div onclick="flipCard(this)" class="flip-card h-64 cursor-pointer">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front bg-white border border-slate-100 p-6 flex flex-col justify-between items-center shadow-sm">
+              <span class="text-xs font-bold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full">MITO O VERDAD</span>
+              <p class="text-center font-bold text-lg text-slate-800 my-auto">"La primera menstruación es idéntica y regular en todas las niñas."</p>
+              <span class="text-xs text-slate-400 font-semibold flex items-center gap-1">
+                <span>Haz clic para voltear</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 19H19"/></svg>
+              </span>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-red-50 border border-red-200 p-6 flex flex-col justify-between items-center text-slate-800">
+              <span class="text-xs font-bold px-2.5 py-1 bg-red-100 text-red-800 rounded-full">¡FALSO!</span>
+              <p class="text-center text-sm leading-relaxed my-auto">
+                <strong>Cada cuerpo tiene su propio tiempo.</strong> La primera regla puede ser un ligero goteo marrón o una sangre roja brillante. Los primeros 2 años es completamente normal que sea irregular (pasar meses sin regla).
+              </p>
+              <span class="text-xs text-red-600 font-bold">Haz clic para regresar</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 5: BUZÓN DE DUDAS (Gemini API) -->
+    <section id="tab-consultas" class="tab-content space-y-8">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl font-bold font-serif text-slate-900">Buzón de Dudas Anónimas</h2>
+        <p class="text-slate-600 mt-2">¿Tienes alguna pregunta que te dé vergüenza hacer en voz alta? Escríbela de manera totalmente privada. Nuestra guía educativa digital te responderá con total confianza y rigor científico.</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="bg-pink-50 p-4 rounded-2xl flex items-start gap-3.5 border border-pink-100 text-sm text-pink-900">
+          <div class="text-lg">🔒</div>
+          <div>
+            <strong>Garantía de Privacidad Absoluta:</strong> Tus datos no se recopilan, no se guardan nombres, y tus preguntas son respondidas de inmediato bajo un entorno de aprendizaje seguro.
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <label for="user-question" class="block font-bold text-slate-800">Escribe aquí tu pregunta:</label>
+          <textarea id="user-question" rows="4" class="w-full p-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent text-slate-700 placeholder-slate-400 text-sm transition" placeholder="Ej: ¿Es normal sentir dolores muy fuertes antes de la regla? ¿Cuándo crece el vello corporal? ¿Qué hago si me mancho en la escuela?"></textarea>
+          
+          <div class="flex justify-between items-center gap-4 flex-wrap">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setSuggestion('¿Es normal que la regla no baje de forma regular al principio?')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-3 py-1.5 rounded-full transition">¿Regla irregular?</button>
+              <button onclick="setSuggestion('¿A qué edad es normal empezar a desarrollar el botón mamario?')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-3 py-1.5 rounded-full transition">¿Desarrollo de pechos?</button>
+              <button onclick="setSuggestion('¿Cómo puedo manejar los dolores de regla sin medicamentos?')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-3 py-1.5 rounded-full transition">¿Cólicos?</button>
+            </div>
+            
+            <button onclick="submitQuestion()" id="submit-btn" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold px-6 py-3 rounded-xl transition duration-300 flex items-center gap-2 shadow-sm w-full sm:w-auto justify-center">
+              <span>Enviar Pregunta</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Estado de Carga -->
+        <div id="loading-indicator" class="hidden py-8 flex flex-col items-center justify-center gap-3">
+          <div class="relative w-12 h-12">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-20"></span>
+            <span class="relative inline-flex rounded-full h-12 w-12 border-4 border-pink-500 border-t-transparent animate-spin"></span>
+          </div>
+          <p class="text-sm text-pink-600 font-semibold animate-pulse">Redactando una respuesta clara y reconfortante...</p>
+        </div>
+
+        <!-- Caja de Respuesta -->
+        <div id="response-box" class="hidden bg-slate-50 border border-slate-200/60 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">👩‍⚕️</span>
+            <div>
+              <h4 class="font-bold text-slate-900">Respuesta de nuestra Consejera de Salud</h4>
+              <p class="text-xs text-slate-400">Generado con empatía y base científica</p>
+            </div>
+          </div>
+          <hr class="border-slate-200">
+          <div id="response-content" class="text-slate-700 text-sm leading-relaxed space-y-3">
+            <!-- Aquí se inyecta la respuesta formateada -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-100 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 text-center text-slate-400 text-xs">
+      <p>&copy; 2026 Taller Mariposas en Crecimiento. Desarrollado con ❤️ para el cuidado de la salud de las adolescentes.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE INTERACCIÓN -->
+  <script>
+    // Gestión de Pestañas
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-pink-600', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      const activeBtn = document.getElementById(`btn-${tabId}`);
+      activeBtn.classList.remove('text-slate-600');
+      activeBtn.classList.add('bg-white', 'text-pink-600', 'shadow-sm');
+    }
+
+    // Rotar Tarjeta de Mitos
+    function flipCard(cardElement) {
+      cardElement.classList.toggle('flipped');
+    }
+
+    // Gestión del Simulador del Ciclo Menstrual
+    const phaseData = {
+      1: {
+        emoji: "🩸",
+        title: "Fase 1: La Menstruación (La regla)",
+        duration: "Duración típica: 3 a 7 días",
+        internal: "Si el óvulo liberado el mes pasado no se unió a un espermatozoide, la capa acolchada del útero (endometrio) se desprende. Tu cuerpo expulsa esta pequeña cantidad de flujo, compuesto de tejido y sangre, a través de la vagina.",
+        sensations: "Es normal experimentar cólicos (calambres suaves en el abdomen), cansancio leve, dolor de espalda o un pequeño cambio en tus deposiciones. También puedes sentir pesadez en el pecho o cambios de humor antes de empezar.",
+        tips: "Usa compresas higiénicas, tampones pequeños, braguitas absorbentes o copas menstruales. El calor local con una mantita en la barriga reduce el dolor de útero de forma maravillosa. ¡La higiene es tu aliada, lávate a diario!"
+      },
+      2: {
+        emoji: "🌱",
+        title: "Fase 2: Fase Folicular (Preparación)",
+        duration: "Duración típica: Días 6 al 13",
+        internal: "Tu cerebro envía señales (hormona FSH) para que tus ovarios comiencen a madurar un nuevo óvulo en el interior de una pequeña bolsita llamada folículo. Al mismo tiempo, los estrógenos suben para que el útero empiece a engrosarse de nuevo.",
+        sensations: "Generalmente te sentirás más enérgica, alegre, con la piel más luminosa y con ganas de hacer deporte y socializar. Tus niveles de vitalidad están subiendo.",
+        tips: "Es una gran fase para emprender nuevos proyectos, estudiar materias complejas o divertirte con tus amigas debido a tu claridad mental. Puedes notar que tu flujo vaginal es transparente y escaso."
+      },
+      3: {
+        emoji: "🥚",
+        title: "Fase 3: La Ovulación (Momento clave)",
+        duration: "Duración típica: 24 a 48 horas (Día 14 aprox.)",
+        internal: "El folículo se rompe y libera al óvulo maduro, el cual viaja por las trompas de Falopio hacia el útero. Es la fase fértil del ciclo.",
+        sensations: "Tu flujo vaginal se vuelve muy elástico y transparente, similar a la clara de huevo cruda. Puedes sentir pequeños pinchazos leves en un lado del abdomen bajo.",
+        tips: "Llevar un registro en un calendario de este flujo te enseñará a predecir tu ciclo. Mantente hidratada y sigue aprendiendo sobre el asombroso diseño de tu cuerpo."
+      },
+      4: {
+        emoji: "🍂",
+        title: "Fase 4: Fase Lútea (Pre-menstrual)",
+        duration: "Duración típica: Días 15 al 28",
+        internal: "El folículo vacío se transforma en el 'cuerpo lúteo' y libera progesterona, asegurando que el útero siga mullido esperando albergar vida. Si no hay embarazo, los niveles de hormonas bajan en picado al final de esta fase.",
+        sensations: "Hacia el final de la fase puede aparecer el 'Síndrome Premenstrual' (SPM): hinchazón, sensibilidad en los pechos, retención de líquidos, cambios de ánimo más intensos o antojo de comer chocolate o dulces.",
+        tips: "Evita el exceso de alimentos salados que aumentan la hinchazón. Sé paciente contigo misma si te sientes sensible o irritable. El cuerpo te pide ir un poco más despacio."
+      }
+    };
+
+    function selectPhase(phaseId) {
+      // Remover selección actual de los botones
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        btn.classList.remove('border-pink-500', 'bg-pink-50', 'text-pink-900');
+        btn.classList.add('border-transparent', 'text-slate-700');
+        btn.querySelector('span').classList.remove('bg-pink-500', 'text-white');
+        btn.querySelector('span').classList.add('bg-slate-300', 'text-slate-700');
+      });
+
+      // Añadir selección al botón pulsado
+      const btn = document.getElementById(`phase-btn-${phaseId}`);
+      btn.classList.remove('border-transparent', 'text-slate-700');
+      btn.classList.add('border-pink-500', 'bg-pink-50', 'text-pink-900');
+      btn.querySelector('span').classList.remove('bg-slate-300', 'text-slate-700');
+      btn.querySelector('span').classList.add('bg-pink-500', 'text-white');
+
+      // Actualizar datos del panel
+      const data = phaseData[phaseId];
+      document.getElementById('phase-emoji').innerText = data.emoji;
+      document.getElementById('phase-title').innerText = data.title;
+      document.getElementById('phase-duration').innerText = data.duration;
+      document.getElementById('phase-internal').innerText = data.internal;
+      document.getElementById('phase-sensations').innerText = data.sensations;
+      document.getElementById('phase-tips').innerText = data.tips;
+    }
+
+    // Sugerencias de preguntas
+    function setSuggestion(text) {
+      document.getElementById('user-question').value = text;
+    }
+
+    // LLAMADO A GEMINI API CON EXPONENTIAL BACKOFF
+    const apiKey = ""; // Se proporcionará dinámicamente en el entorno de ejecución
+
+    async function callGemini(userQuery) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+      
+      const systemPrompt = `Eres una educadora de salud especialista en pubertad, ginecología y adolescencia femenina. 
+Responde a las preguntas de las adolescentes o niñas sobre la pubertad, la regla, los cambios físicos, de olor, crecimiento o emocionales.
+Tu tono debe ser:
+1. Extremadamente empático, cercano y comprensivo (como una tía cariñosa o una doctora de confianza).
+2. Científicamente preciso y claro, libre de tabúes, mitos o prejuicios.
+3. Positivo y natural sobre el desarrollo del cuerpo.
+4. Explica siempre qué ocurre biológicamente de manera sencilla.
+5. Utiliza listas con emojis para que la lectura sea amena y clara.
+6. Si detectas sospechas de dolor extremadamente incapacitante o sospechas médicas severas, indícales amablemente que es importante hablar con un médico o un adulto de confianza.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      let delay = 1000;
+      for (let attempt = 1; attempt <= 5; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          
+          if (response.ok) {
+            return await response.json();
+          }
+        } catch (error) {
+          // Captura el error para reintentar
+        }
+        await new Promise(resolve => setTimeout(resolve, delay));
+        delay *= 2; // Backoff exponencial (1s, 2s, 4s, 8s, 16s)
+      }
+      throw new Error("No se pudo conectar con el servidor de IA. Inténtalo de nuevo.");
+    }
+
+    async function submitQuestion() {
+      const questionText = document.getElementById('user-question').value.trim();
+      if (!questionText) {
+        alertCustom("Por favor, escribe una duda para poder ayudarte.");
+        return;
+      }
+
+      // Mostrar barra de carga y ocultar respuesta anterior
+      const submitBtn = document.getElementById('submit-btn');
+      const loader = document.getElementById('loading-indicator');
+      const responseBox = document.getElementById('response-box');
+      
+      submitBtn.disabled = true;
+      loader.classList.remove('hidden');
+      responseBox.classList.add('hidden');
+
+      try {
+        const responseData = await callGemini(questionText);
+        const generatedText = responseData.candidates?.[0]?.content?.parts?.[0]?.text;
+        
+        if (generatedText) {
+          // Formatear la respuesta de Markdown simple a HTML básico (negritas y saltos de línea)
+          const formattedResponse = generatedText
+            .replace(/\n/g, '<br>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .replace(/- (.*?)(<br>|$)/g, '<li class="ml-4 list-disc">$1</li>');
+
+          document.getElementById('response-content').innerHTML = formattedResponse;
+          responseBox.classList.remove('hidden');
+        } else {
+          document.getElementById('response-content').innerHTML = "<p class='text-red-500'>Lo sentimos, no hemos podido interpretar la respuesta de la consejera. Por favor, reformula tu pregunta.</p>";
+          responseBox.classList.remove('hidden');
+        }
+      } catch (error) {
+        document.getElementById('response-content').innerHTML = `<p class='text-red-500'>Hubo un inconveniente al conectar con el servidor: ${error.message}. Por favor, vuelve a intentarlo.</p>`;
+        responseBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        loader.classList.add('hidden');
+      }
+    }
+
+    // Modal/Toast Personalizado en reemplazo de alert()
+    function alertCustom(message) {
+      const alertContainer = document.createElement('div');
+      alertContainer.className = "fixed bottom-5 right-5 bg-slate-900 text-white text-sm font-semibold px-5 py-3.5 rounded-xl shadow-lg z-50 flex items-center gap-3 border border-slate-700 animate-bounce";
+      alertContainer.innerHTML = `
+        <span>💡</span>
+        <span>${message}</span>
+      `;
+      document.body.appendChild(alertContainer);
+      setTimeout(() => {
+        alertContainer.remove();
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
